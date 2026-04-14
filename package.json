@@ -7,6 +7,11 @@
   "scripts": {
     "frontend": "npm run dev --workspace=apps/frontend",
     "backend": "npm run dev --workspace=apps/backend",
-    "api": "npm run dev --workspace=apps/api"
+    "api": "npm run dev --workspace=apps/api",
+    "auth": "npm run dev --workspace=apps/auth",
+    "dev:all": "concurrently -n backend,api,auth,frontend -c blue,magenta,green,cyan \"npm run backend\" \"npm run api\" \"npm run auth\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
   }
 }
